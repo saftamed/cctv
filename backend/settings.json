@@ -1,0 +1,6 @@
+{
+  "backendUrl": "http://localhost:3001",
+  "ngrokAuthtoken": "3Bc14TKnyJyryy3cDogfIEaDXIq_5b3cpBb1eUtkR3fN37mG5",
+  "mediamtxApi": "http://localhost:9997",
+  "telegramEnabled": true
+}

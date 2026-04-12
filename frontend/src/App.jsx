@@ -12,6 +12,7 @@ import Logs from './pages/Logs';
 import MotionDetection from './pages/MotionDetection';
 import Users from './pages/Users';
 import Services from './pages/Services';
+import Settings from './pages/Settings';
 
 function AppLayout({ children }) {
   return (
@@ -81,6 +82,12 @@ export default function App() {
           <Route path="/services" element={
             <ProtectedRoute adminOnly>
               <AppLayout><Services /></AppLayout>
+            </ProtectedRoute>
+          } />
+
+          <Route path="/settings" element={
+            <ProtectedRoute adminOnly>
+              <AppLayout><Settings /></AppLayout>
             </ProtectedRoute>
           } />
 

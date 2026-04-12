@@ -109,6 +109,10 @@ export default function Sidebar() {
                 <span className="nav-link-icon">⚙️</span>
                 <span>Service Monitor</span>
               </NavLink>
+              <NavLink to="/settings" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+                <span className="nav-link-icon">🔧</span>
+                <span>Settings</span>
+              </NavLink>
             </>
           )}
         </div>

@@ -377,6 +377,44 @@ html, body, #root {
   display: block;
 }
 
+/* ── Fullscreen stream styles ─────────────────────────────────────────────── */
+/* When a .camera-card wrapper enters fullscreen, fill the screen */
+.camera-card:fullscreen,
+.camera-card:-webkit-full-screen,
+.camera-card:-moz-full-screen {
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  border-radius: 0;
+  border: none;
+}
+
+/* The stream wrapper fills all available height in fullscreen */
+.camera-card:fullscreen   [data-stream-wrap],
+.camera-card:-webkit-full-screen [data-stream-wrap],
+.camera-card:-moz-full-screen    [data-stream-wrap] {
+  flex: 1;
+  aspect-ratio: unset !important;
+  height: 100% !important;
+}
+
+/* Any element going fullscreen directly */
+[data-stream-wrap]:fullscreen,
+[data-stream-wrap]:-webkit-full-screen,
+[data-stream-wrap]:-moz-full-screen {
+  background: #000;
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: unset !important;
+}
+
+[data-stream-wrap]:fullscreen iframe,
+[data-stream-wrap]:-webkit-full-screen iframe,
+[data-stream-wrap]:-moz-full-screen iframe {
+  width: 100%;
+  height: 100%;
+}
+
 .stream-overlay {
   position: absolute;
   inset: 0;

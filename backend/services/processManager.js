@@ -3,8 +3,8 @@ const { spawn } = require('child_process');
 const path = require('path');
 const MotionService = require('./motionService');
 
-const MEDIAMTX_BIN = path.resolve(__dirname, '../../mediamtx.exe');
-const GO2RTC_BIN   = path.resolve(__dirname, '../../go2rtc.exe');
+const MEDIAMTX_BIN = path.resolve(__dirname, '../../mediamtx');
+const GO2RTC_BIN   = path.resolve(__dirname, '../../go2rtc');
 const CWD          = path.resolve(__dirname, '../../');
 
 const MAX_LOGS       = 300;
@@ -29,6 +29,25 @@ function addLog(source, level, message) {
   else                   console.log(`[${source}] ${message}`);
 }
 
+
+// ── Kill any orphan process holding a port ─────────────────────────────────
+const PORTS = { mediamtx: [8554, 8888, 8889], go2rtc: [1984, 8555] };
+
+function freeOrphanPorts(name) {
+  const { execSync } = require('child_process');
+  (PORTS[name] || []).forEach(port => {
+    try {
+      if (process.platform === 'win32') {
+        const out = execSync('netstat -ano | findstr :' + port, { encoding: 'utf8', stdio: ['pipe','pipe','ignore'] });
+        const pid = out.trim().split(/\s+/).pop();
+        if (pid && !isNaN(pid)) execSync('taskkill /PID ' + pid + ' /F', { stdio: 'ignore' });
+      } else {
+        execSync('fuser -k ' + port + '/tcp 2>/dev/null || true', { stdio: 'ignore' });
+      }
+    } catch (_) {}
+  });
+}
+
 // ── Core spawn logic ───────────────────────────────────────────────────────
 function spawnProcess(name) {
   const s = svc[name];
@@ -38,6 +57,9 @@ function spawnProcess(name) {
   addLog('watchdog', 'info', `Starting ${name} (attempt ${s.retries + 1})…`);
   s.status   = 'starting';
   s.lastStart = new Date().toISOString();
+
+  // Free any orphan processes holding the port
+  freeOrphanPorts(name);
 
   try {
     const proc = spawn(bin, [], { cwd: CWD, stdio: 'pipe' });
@@ -192,3 +214,4 @@ const ProcessManager = {
 };
 
 module.exports = ProcessManager;
+

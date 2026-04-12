@@ -13,6 +13,7 @@ const videoRoutes     = require('./routes/videoRoutes');
 const authRoutes      = require('./routes/authRoutes');
 const userRoutes      = require('./routes/userRoutes');
 const serviceRoutes   = require('./routes/serviceRoutes');
+const settingsRoutes  = require('./routes/settingsRoutes');
 const { authenticate } = require('./middleware/auth');
 
 const app  = express();
@@ -27,7 +28,7 @@ if (!fs.existsSync(RECORDINGS_DIR)) {
 
 // ── Middleware ───────────────────────────────────────────────────────────────
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:8910',
+  origin: process.env.CLIENT_URL || 'http://localhost:5173',
   credentials: true,
 }));
 app.use(express.json({ limit: '10mb' }));
@@ -48,6 +49,7 @@ app.use('/api/auth', authRoutes);
 // ── Protected API routes (require valid JWT) ──────────────────────────────────
 app.use('/api/users',    authenticate, userRoutes);
 app.use('/api/services', authenticate, serviceRoutes);
+app.use('/api/settings', authenticate, settingsRoutes);
 app.use('/api',          authenticate, cameraRoutes);
 app.use('/api',          authenticate, videoRoutes);
 app.use('/api',          authenticate, recordingRoutes);
